@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enrichify + REPS | College Donor Performance Journey</title>
+  <style>
+    :root{
+      --enrichify:#185abc;
+      --enrichify-dark:#062a61;
+      --reps-black:#111111;
+      --reps-gold:#c99738;
+      --warm:#f6efe4;
+      --soft:#f5f8fc;
+      --text:#1b2230;
+      --muted:#667085;
+      --white:#ffffff;
+      --line:#d9e4f1;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#fbfdff 0%,#ffffff 44%,#f6efe4 100%);
+    }
+
+    .wrap{
+      width:min(1180px,calc(100% - 38px));
+      margin:auto;
+    }
+
+    header{
+      padding:24px 0 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .logos{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .logo{
+      background:white;
+      border:1px solid #e7edf5;
+      border-radius:16px;
+      padding:12px 16px;
+      box-shadow:0 10px 25px rgba(6,42,97,.07);
+      font-weight:900;
+    }
+
+    .enrichify-logo{
+      color:var(--enrichify);
+      font-size:30px;
+      letter-spacing:-1.3px;
+    }
+
+    .reps-logo{
+      color:var(--reps-black);
+      font-size:24px;
+      letter-spacing:-.7px;
+      display:flex;
+      align-items:center;
+      gap:9px;
+    }
+
+    .reps-mark{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:var(--reps-black);
+      color:var(--reps-gold);
+      display:grid;
+      place-items:center;
+      font-size:15px;
+      font-weight:900;
+      border:2px solid var(--reps-gold);
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#eaf3ff;
+      color:var(--enrichify-dark);
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:14px;
+      font-weight:800;
+    }
+
+    .pill.gold{
+      background:#fff4dd;
+      color:#65430d;
+    }
+
+    .hero{
+      padding:52px 0 42px;
+      display:grid;
+      grid-template-columns:1.02fr .98fr;
+      gap:44px;
+      align-items:center;
+    }
+
+    h1{
+      color:var(--enrichify-dark);
+      margin:18px 0;
+      font-size:clamp(42px,6vw,76px);
+      line-height:.96;
+      letter-spacing:-4px;
+    }
+
+    h1 span{
+      color:var(--reps-gold);
+    }
+
+    .lead{
+      max-width:690px;
+      margin:0;
+      color:var(--muted);
+      font-size:20px;
+      line-height:1.55;
+    }
+
+    .buttons{
+      margin-top:26px;
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border:0;
+      border-radius:14px;
+      padding:16px 22px;
+      font-size:16px;
+      font-weight:900;
+      cursor:pointer;
+    }
+
+    .primary{
+      background:var(--enrichify);
+      color:white;
+      box-shadow:0 14px 32px rgba(24,90,188,.25);
+    }
+
+    .secondary{
+      background:var(--reps-black);
+      color:var(--reps-gold);
+      border:1px solid var(--reps-gold);
+    }
+
+    .photo-stage{
+      position:relative;
+      min-height:560px;
+    }
+
+    .hero-photo{
+      position:absolute;
+      background-size:cover;
+      background-position:center;
+      border-radius:28px;
+      border:8px solid white;
+      box-shadow:0 24px 70px rgba(17,17,17,.16);
+    }
+
+    .photo-main{
+      width:78%;
+      height:360px;
+      right:0;
+      top:0;
+      background-image:linear-gradient(rgba(6,42,97,.06),rgba(6,42,97,.12)),url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1300&q=80');
+    }
+
+    .photo-small{
+      width:55%;
+      height:250px;
+      left:0;
+      bottom:72px;
+      background-image:linear-gradient(rgba(17,17,17,.05),rgba(17,17,17,.18)),url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=80');
+    }
+
+    .photo-third{
+      width:46%;
+      height:210px;
+      right:30px;
+      bottom:0;
+      background-image:linear-gradient(rgba(17,17,17,.04),rgba(17,17,17,.18)),url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1000&q=80');
+    }
+
+    .signal-card{
+      position:absolute;
+      left:28px;
+      top:270px;
+      z-index:5;
+      background:white;
+      border:1px solid #e7edf5;
+      border-radius:22px;
+      padding:18px;
+      width:270px;
+      box-shadow:0 22px 60px rgba(6,42,97,.16);
+    }
+
+    .signal-card strong{
+      display:block;
+      color:var(--enrichify-dark);
+      font-size:18px;
+      margin-bottom:6px;
+    }
+
+    .signal-card span{
+      display:block;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.4;
+    }
+
+    section{
+      padding:46px 0;
+    }
+
+    .center{
+      text-align:center;
+      max-width:900px;
+      margin:0 auto 36px;
+    }
+
+    h2{
+      color:var(--enrichify-dark);
+      margin:0 0 12px;
+      font-size:clamp(30px,4vw,48px);
+      line-height:1.05;
+      letter-spacing:-2px;
+    }
+
+    .center p{
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.55;
+      margin:0;
+    }
+
+    .image-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+
+    .image-card{
+      background:white;
+      border:1px solid #e7edf5;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 18px 45px rgba(6,42,97,.07);
+    }
+
+    .image-card .img{
+      height:210px;
+      background-size:cover;
+      background-position:center;
+    }
+
+    .image-card .copy{
+      padding:20px;
+    }
+
+    .image-card h3{
+      color:var(--enrichify-dark);
+      margin:0 0 9px;
+      font-size:20px;
+      line-height:1.1;
+    }
+
+    .image-card p{
+      color:var(--muted);
+      margin:0;
+      line-height:1.45;
+      font-size:15px;
+    }
+
+    .journey{
+      position:relative;
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:16px;
+    }
+
+    .journey:before{
+      content:"";
+      position:absolute;
+      left:7%;
+      right:7%;
+      top:50px;
+      height:3px;
+      background:var(--line);
+      z-index:0;
+    }
+
+    .step{
+      position:relative;
+      z-index:1;
+      background:white;
+      border:1px solid #e7edf5;
+      border-radius:24px;
+      padding:22px;
+      box-shadow:0 18px 45px rgba(6,42,97,.07);
+      min-height:280px;
+    }
+
+    .number{
+      width:54px;
+      height:54px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--enrichify),var(--enrichify-dark));
+      color:white;
+      font-weight:900;
+      font-size:18px;
+      margin-bottom:16px;
+      box-shadow:0 12px 25px rgba(24,90,188,.22);
+    }
+
+    .step:nth-child(4) .number,
+    .step:nth-child(5) .number{
+      background:linear-gradient(135deg,var(--reps-black),#2b2b2b);
+      color:var(--reps-gold);
+      border:1px solid var(--reps-gold);
+    }
+
+    .emoji{
+      font-size:32px;
+      margin-bottom:12px;
+    }
+
+    .step h3{
+      color:var(--enrichify-dark);
+      margin:0 0 10px;
+      font-size:20px;
+      line-height:1.1;
+    }
+
+    .step p{
+      color:var(--muted);
+      margin:0;
+      line-height:1.45;
+      font-size:15px;
+    }
+
+    .split{
+      margin-top:34px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .panel{
+      background:white;
+      border:1px solid #e7edf5;
+      border-radius:28px;
+      padding:30px;
+      box-shadow:0 18px 45px rgba(6,42,97,.06);
+    }
+
+    .panel.dark{
+      background:var(--reps-black);
+      color:white;
+      border-color:rgba(201,151,56,.35);
+    }
+
+    .panel.blue{
+      background:var(--enrichify-dark);
+      color:white;
+    }
+
+    .panel.image-panel{
+      min-height:420px;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+      overflow:hidden;
+      color:white;
+    }
+
+    .panel.image-panel:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg,rgba(6,42,97,.1),rgba(6,42,97,.82));
+    }
+
+    .panel.image-panel.gold-overlay:before{
+      background:linear-gradient(180deg,rgba(17,17,17,.1),rgba(17,17,17,.84));
+    }
+
+    .panel.image-panel .inner{
+      position:relative;
+      z-index:1;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+    }
+
+    .panel h3{
+      color:var(--enrichify-dark);
+      font-size:30px;
+      line-height:1.05;
+      letter-spacing:-1.2px;
+      margin:0 0 14px;
+    }
+
+    .panel.dark h3,.panel.blue h3,.panel.image-panel h3{color:white}
+
+    .panel p{
+      color:var(--muted);
+      line-height:1.55;
+      font-size:17px;
+      margin:0 0 18px;
+    }
+
+    .panel.dark p,.panel.blue p,.panel.image-panel p{color:rgba(255,255,255,.84)}
+
+    .bullets{
+      display:grid;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .bullet{
+      padding:14px;
+      border-radius:16px;
+      background:#f4f8ff;
+      font-weight:800;
+      color:var(--enrichify-dark);
+    }
+
+    .panel.dark .bullet{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(201,151,56,.32);
+      color:white;
+    }
+
+    .panel.blue .bullet{
+      background:rgba(255,255,255,.11);
+      color:white;
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .metrics{
+      margin-top:26px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .metric{
+      background:white;
+      border:1px solid #e7edf5;
+      border-radius:22px;
+      padding:24px;
+      box-shadow:0 18px 45px rgba(6,42,97,.06);
+    }
+
+    .metric big{
+      display:block;
+      color:var(--enrichify);
+      font-size:40px;
+      font-weight:900;
+      letter-spacing:-2px;
+      margin-bottom:7px;
+    }
+
+    .metric:nth-child(2) big{color:var(--reps-gold)}
+    .metric span{color:var(--muted);font-weight:800}
+
+    .final{
+      margin:36px 0 56px;
+      text-align:center;
+      color:white;
+      border-radius:30px;
+      padding:54px 24px;
+      background:linear-gradient(135deg,var(--enrichify),var(--enrichify-dark) 58%,var(--reps-black));
+      position:relative;
+      overflow:hidden;
+    }
+
+    .final:after{
+      content:"";
+      position:absolute;
+      width:280px;
+      height:280px;
+      border-radius:50%;
+      background:rgba(201,151,56,.23);
+      right:-90px;
+      top:-100px;
+    }
+
+    .final h2{
+      color:white;
+      position:relative;
+      z-index:1;
+    }
+
+    .final p{
+      color:rgba(255,255,255,.84);
+      max-width:820px;
+      margin:0 auto 24px;
+      font-size:18px;
+      line-height:1.55;
+      position:relative;
+      z-index:1;
+    }
+
+    .final .btn{
+      position:relative;
+      z-index:1;
+    }
+
+    @media(max-width:1040px){
+      .hero,.split{grid-template-columns:1fr}
+      .journey{grid-template-columns:1fr}
+      .journey:before{display:none}
+      .step{min-height:auto}
+      .metrics{grid-template-columns:1fr}
+      .image-grid{grid-template-columns:repeat(2,1fr)}
+      .photo-stage{min-height:560px}
+    }
+
+    @media(max-width:640px){
+      h1{letter-spacing:-2px}
+      .wrap{width:min(100% - 28px,1180px)}
+      .enrichify-logo{font-size:26px}
+      .reps-logo{font-size:21px}
+      .image-grid{grid-template-columns:1fr}
+      .photo-stage{min-height:auto;display:grid;gap:16px}
+      .hero-photo,.signal-card{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important}
+      .hero-photo{height:240px!important}
+      .signal-card{width:100%!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logos">
+        <div class="logo enrichify-logo">Enrichify</div>
+        <div class="logo reps-logo">Ralph Reiff</div>
+      </div>
+      <div class="pill gold">College Advancement • Athletics • Donor Performance</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="pill">A donor intelligence pathway for colleges</div>
+          <h1>Turn Alumni Relationships Into <span>Stronger Giving.</span></h1>
+          <p class="lead">
+            Enrichify helps colleges discover hidden donor value through enriched data, while Ralph Reiff brings the
+            leadership, performance, and institutional execution experience needed to turn insight into action.
+          </p>
+          <div class="buttons">
+            <button class="btn primary">Start a Donor Data Pilot</button>
+            <button class="btn secondary">Explore the College Journey</button>
+          </div>
+        </div>
+
+        <div class="photo-stage">
+          <div class="hero-photo photo-main"></div>
+          <div class="hero-photo photo-small"></div>
+          <div class="hero-photo photo-third"></div>
+          <div class="signal-card">
+            <strong>Opportunity Identified</strong>
+            <span>Alumni, parent, athletic supporter, or community donor profile enriched and routed into a smarter engagement pathway.</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="center">
+          <h2>The Opportunity Inside College Donor Data</h2>
+          <p>
+            Colleges already have relationships across alumni, parents, athletics, former student-athletes, community supporters,
+            and friends of the institution. The challenge is knowing who to engage, how to personalize the outreach,
+            and when the relationship is ready for the next step.
+          </p>
+        </div>
+
+        <div class="image-grid">
+          <div class="image-card">
+            <div class="img" style="background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="copy">
+              <h3>Alumni Network</h3>
+              <p>Reconnect with graduates whose contact records, household data, and giving capacity may be outdated or incomplete.</p>
+            </div>
+          </div>
+
+          <div class="image-card">
+            <div class="img" style="background-image:url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="copy">
+              <h3>Parent & Family Giving</h3>
+              <p>Identify household-level relationships and build stronger engagement around families connected to the college experience.</p>
+            </div>
+          </div>
+
+          <div class="image-card">
+            <div class="img" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="copy">
+              <h3>Athletic Supporters</h3>
+              <p>Connect athletics, former athletes, booster relationships, and program loyalty to a more structured donor strategy.</p>
+            </div>
+          </div>
+
+          <div class="image-card">
+            <div class="img" style="background-image:url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="copy">
+              <h3>Leadership Execution</h3>
+              <p>Use Ralph’s performance and institutional leadership lens to move from ideas into disciplined execution.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="center">
+          <h2>The Journey From Data to Donor Performance</h2>
+          <p>
+            This pathway shows how a college moves from disconnected donor records to a clear donor-growth strategy —
+            combining Enrichify’s data enhancement with Ralph Reiff’s institutional performance approach.
+          </p>
+        </div>
+
+        <div class="journey">
+          <div class="step">
+            <div class="number">01</div>
+            <div class="emoji">🎓</div>
+            <h3>College Relationship Exists</h3>
+            <p>Alumni, parents, former athletes, boosters, and community supporters are already connected to the institution.</p>
+          </div>
+
+          <div class="step">
+            <div class="number">02</div>
+            <div class="emoji">🧬</div>
+            <h3>Enrichify Enhances the Data</h3>
+            <p>Records are cleaned, refreshed, and enriched with contact, demographic, household, geographic, and giving-capacity indicators.</p>
+          </div>
+
+          <div class="step">
+            <div class="number">03</div>
+            <div class="emoji">📊</div>
+            <h3>Donor Opportunity Is Scored</h3>
+            <p>The college can segment audiences by engagement potential, relationship type, wealth signals, geography, and campaign fit.</p>
+          </div>
+
+          <div class="step">
+            <div class="number">04</div>
+            <div class="emoji">🤝</div>
+            <h3>Ralph Aligns Strategy</h3>
+            <p>REPS helps leadership, athletics, and advancement shape the outreach model, stakeholder alignment, and execution discipline.</p>
+          </div>
+
+          <div class="step">
+            <div class="number">05</div>
+            <div class="emoji">🏆</div>
+            <h3>Campaign Moves With Purpose</h3>
+            <p>The institution activates targeted outreach that feels personal, credible, and aligned with long-term donor relationships.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="panel blue">
+            <h3>What Enrichify Brings</h3>
+            <p>
+              Enrichify gives advancement teams cleaner, more complete, and more actionable donor records so outreach
+              becomes targeted instead of generic.
+            </p>
+            <div class="bullets">
+              <div class="bullet">Updated emails, addresses, phone numbers, and contact records</div>
+              <div class="bullet">Demographic, geographic, and household intelligence</div>
+              <div class="bullet">Giving-capacity indicators and donor segmentation</div>
+              <div class="bullet">Campaign-ready data for alumni, parents, athletics, and community donors</div>
+            </div>
+          </div>
+
+          <div class="panel dark">
+            <h3>What Ralph Reiff Brings</h3>
+            <p>
+              Ralph brings credibility with higher education, athletics, performance leadership, and execution.
+              His role strengthens the human strategy behind the data.
+            </p>
+            <div class="bullets">
+              <div class="bullet">Higher education and athletic department credibility</div>
+              <div class="bullet">Leadership alignment and stakeholder communication</div>
+              <div class="bullet">Performance-based execution planning</div>
+              <div class="bullet">Relationship-first strategy for institutional advancement</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="panel image-panel" style="background-image:url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80')">
+            <div class="inner">
+              <h3>Advancement Becomes More Personal</h3>
+              <p>
+                Data helps the college know who to reach. Leadership strategy helps the message land with trust,
+                purpose, and institutional credibility.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel image-panel gold-overlay" style="background-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=80')">
+            <div class="inner">
+              <h3>Athletics Becomes a Donor Pathway</h3>
+              <p>
+                Athletic relationships, former student-athletes, boosters, and program supporters can become a focused
+                advancement channel when the data and execution model work together.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><big>Better Data</big><span>Cleaner donor records and deeper household insight</span></div>
+          <div class="metric"><big>Better Strategy</big><span>Institutional leadership and execution discipline</span></div>
+          <div class="metric"><big>Better Giving</big><span>More targeted campaigns and stronger donor relationships</span></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="center">
+          <h2>Simple College Use Cases</h2>
+          <p>
+            This partnership can support advancement, athletics, alumni relations, annual giving, capital campaigns,
+            scholarship funding, and community partnership development.
+          </p>
+        </div>
+
+        <div class="image-grid">
+          <div class="image-card">
+            <div class="img" style="background-image:url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="copy">
+              <h3>Annual Giving</h3>
+              <p>Refresh donor files and segment outreach to increase relevance across recurring campaigns.</p>
+            </div>
+          </div>
+
+          <div class="image-card">
+            <div class="img" style="background-image:url('https://images.unsplash.com/photo-1519452575417-564c1401ecc0?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="copy">
+              <h3>Major Gift Discovery</h3>
+              <p>Surface hidden capacity indicators and prioritize outreach for advancement leadership.</p>
+            </div>
+          </div>
+
+          <div class="image-card">
+            <div class="img" style="background-image:url('https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="copy">
+              <h3>Scholarship Support</h3>
+              <p>Connect donor interests with student impact stories and scholarship funding priorities.</p>
+            </div>
+          </div>
+
+          <div class="image-card">
+            <div class="img" style="background-image:url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="copy">
+              <h3>Alumni Engagement</h3>
+              <p>Create stronger alumni segmentation by location, household, relationship type, and campaign purpose.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="final">
+        <h2>Enrichify Finds the Donor Opportunity. Ralph Helps Colleges Execute the Strategy.</h2>
+        <p>
+          Together, this creates a positive, college-ready pathway: enrich the donor data, identify the highest-value relationships,
+          align leadership around the campaign, and move donors from connection to contribution.
+        </p>
+        <button class="btn primary">Launch the College Donor Performance Pilot</button>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
